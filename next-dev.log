@@ -1,0 +1,44 @@
+
+> dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.25.208.1:3000
+- Environments: .env.local
+✓ Ready in 1438ms
+Creating turbopack project { dir: 'D:\\Centimo_Store', testMode: true }
+⚠ Slow filesystem detected. The benchmark took 357ms. If D:\Centimo_Store\.next/dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development
+
+ GET /checkout 200 in 466ms (next.js: 386ms, application-code: 80ms)
+ GET /shop 200 in 553ms (next.js: 535ms, application-code: 18ms)
+ GET /admin/products 200 in 617ms (next.js: 598ms, application-code: 19ms)
+ GET /shop 200 in 633ms (next.js: 521ms, application-code: 112ms)
+ GET /admin 304 in 45ms (next.js: 31ms, application-code: 14ms)
+✓ Compiled in 2.8s
+ GET /admin 304 in 237ms (next.js: 216ms, application-code: 21ms)
+ GET / 304 in 339ms (next.js: 327ms, application-code: 13ms)
+ GET /shop 200 in 124ms (next.js: 104ms, application-code: 20ms)
+ GET /shop 200 in 34ms (next.js: 10ms, application-code: 24ms)
+✓ Compiled in 5.4s
+✓ Compiled in 26ms
+✓ Compiled in 574ms
+ GET /shop 200 in 76ms (next.js: 51ms, application-code: 25ms)
+ GET /checkout 200 in 249ms (next.js: 221ms, application-code: 28ms)
+ GET /admin/products 200 in 392ms (next.js: 358ms, application-code: 34ms)
+ GET /admin/products 200 in 16ms (next.js: 4ms, application-code: 12ms)
+[browser] `value` prop on `input` should not be null. Consider using an empty string to clear the component or `undefined` for uncontrolled components. 
+[browser] A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components 
+[browser] A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components 
+ GET /admin 304 in 77ms (next.js: 53ms, application-code: 24ms)
+ GET / 304 in 41ms (next.js: 28ms, application-code: 13ms)
+ GET /shop 200 in 22ms (next.js: 6ms, application-code: 16ms)
+ GET /shop 200 in 28ms (next.js: 7ms, application-code: 20ms)
+ GET /shop 304 in 22ms (next.js: 3ms, application-code: 19ms)
+✓ Compiled in 46ms
+✓ Compiled in 232ms
+✓ Compiled in 67ms
+ GET /admin 200 in 251ms (next.js: 206ms, application-code: 45ms)
+ GET / 304 in 210ms (next.js: 197ms, application-code: 13ms)
+ GET / 304 in 722ms (next.js: 301ms, application-code: 422ms)
