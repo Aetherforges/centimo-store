@@ -1,8 +1,10 @@
+import dynamic from "next/dynamic";
 import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
-import Navbar from "@/components/Navbar";
-import ProductCard from "@/components/ProductCard";
+
+const Navbar = dynamic(() => import("@/components/Navbar"));
+const ProductCard = dynamic(() => import("@/components/ProductCard"));
 
 export default function Shop() {
   const router = useRouter();
@@ -39,27 +41,18 @@ export default function Shop() {
 
       let query = supabase
         .from("products")
-        .select("id,name,category,image_url,price_small,price_wholesale,price_bulk,stock")
+        .select("*")
         .order("name", { ascending: true });
 
       if (selectedCategory !== "All") {
         query = query.eq("category", selectedCategory);
       }
 
-      const { data, error: productsError } = await query;
-
-      if (productsError) {
-        setError(productsError.message);
+      const { data, error } = await query;
+      if (error) {
+        setError(error.message);
       } else {
-        setProducts(
-          (data || []).map((product) => ({
-            ...product,
-            price: Number(product.price_small || 0),
-            price_small: Number(product.price_small || 0),
-            price_wholesale: Number(product.price_wholesale || product.price_small || 0),
-            price_bulk: Number(product.price_bulk || product.price_wholesale || product.price_small || 0),
-          }))
-        );
+        setProducts(data || []);
       }
 
       setLoading(false);
@@ -68,35 +61,20 @@ export default function Shop() {
     loadProducts();
   }, [selectedCategory]);
 
-  const title = useMemo(() => {
-    if (selectedCategory === "All") return "1000+ Resellers Nationwide";
-    return selectedCategory;
-  }, [selectedCategory]);
-
   return (
-    <>
+    <div>
       <Navbar />
-      <main className="page-shell">
-        <section className="shop-header">
-          <h1>{title}</h1>
-        </section>
-
-        {loading ? <p className="muted">Loading products...</p> : null}
-        {error ? <p className="form-error">{error}</p> : null}
-        {!loading && products.length === 0 ? (
-          <p className="muted">No products available.</p>
-        ) : null}
-
-        <section className="product-grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              category={categories.find((item) => item.name === product.category)}
-            />
-          ))}
-        </section>
-      </main>
-    </>
+      <div className="product-list">
+        {loading ? (
+          <p>Loading...</p>
+        ) : error ? (
+          <p>Error: {error}</p>
+        ) : (
+          products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))
+        )}
+      </div>
+    </div>
   );
 }
