@@ -1,10 +1,8 @@
-import dynamic from "next/dynamic";
-import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
-
-const Navbar = dynamic(() => import("@/components/Navbar"));
-const ProductCard = dynamic(() => import("@/components/ProductCard"));
+import { supabase } from "@/lib/supabaseClient";
+import Navbar from "@/components/Navbar";
+import ProductGrid from "@/components/ProductGrid";
 
 export default function Shop() {
   const router = useRouter();
@@ -41,18 +39,27 @@ export default function Shop() {
 
       let query = supabase
         .from("products")
-        .select("*")
+        .select("id,name,category,image_url,price_small,price_wholesale,price_bulk,stock")
         .order("name", { ascending: true });
 
       if (selectedCategory !== "All") {
         query = query.eq("category", selectedCategory);
       }
 
-      const { data, error } = await query;
-      if (error) {
-        setError(error.message);
+      const { data, error: productsError } = await query;
+
+      if (productsError) {
+        setError(productsError.message);
       } else {
-        setProducts(data || []);
+        setProducts(
+          (data || []).map((product) => ({
+            ...product,
+            price: Number(product.price_small || 0),
+            price_small: Number(product.price_small || 0),
+            price_wholesale: Number(product.price_wholesale || product.price_small || 0),
+            price_bulk: Number(product.price_bulk || product.price_wholesale || product.price_small || 0),
+          }))
+        );
       }
 
       setLoading(false);
@@ -61,20 +68,25 @@ export default function Shop() {
     loadProducts();
   }, [selectedCategory]);
 
+  const title = useMemo(() => {
+    return selectedCategory === "All" ? "1000+ Resellers Nationwide" : selectedCategory;
+  }, [selectedCategory]);
+
   return (
-    <div>
+    <>
       <Navbar />
-      <div className="product-list">
-        {loading ? (
-          <p>Loading...</p>
-        ) : error ? (
-          <p>Error: {error}</p>
-        ) : (
-          products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))
-        )}
-      </div>
-    </div>
+      <main className="page-shell">
+        <section className="shop-header">
+          <h1>{title}</h1>
+        </section>
+
+        <ProductGrid
+          products={products}
+          categories={categories}
+          loading={loading}
+          error={error}
+        />
+      </main>
+    </>
   );
 }

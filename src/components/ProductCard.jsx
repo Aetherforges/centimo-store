@@ -35,7 +35,12 @@ export default function ProductCard({ product, category }) {
     <article className="product-card">
       <div className="product-image-wrap">
         {product.image_url ? (
-          <img src={product.image_url} alt={product.name} />
+          <img
+            src={product.image_url}
+            alt={product.name}
+            loading="lazy"
+            decoding="async"
+          />
         ) : null}
       </div>
       <div className="product-info">
